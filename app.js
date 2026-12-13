@@ -679,7 +679,7 @@ const POP_GENS = { 1: [gPeakFirst, gReadLynxPeak, gAfterPeak], 2: [gNoLynx, gEqH
 function gDouble() {
   const N0 = pick([20, 25, 30, 40, 50, 60]), y = ri(3, 5);
   return { kind: 'num', model: (m) => m.set({ r: 1, K: 2000, N0, free: true }),
-    prompt: `Ett par råttor sprids till en ö utan fiender. Populationen är ${N0} och <b>fördubblas varje år</b>. Hur många är de efter ${y} år, om inget bromsar?`,
+    prompt: `Råttor har kommit till en ö utan fiender. Populationen är ${N0} och <b>fördubblas varje år</b>. Hur många är de efter ${y} år, om inget bromsar?`,
     check: (v) => (v === N0 * 2 ** y ? true : v === N0 * 2 * y ? `Det där är ${N0} + ${N0} · ${2 * y - 1} … fördubbling betyder gånger 2 varje år, inte plus.` : 'Räkna år för år.'),
     hints: ['Fördubbla år för år.', `År 1: ${N0 * 2}, år 2: ${N0 * 4} …`, `${N0} · 2<sup>${y}</sup>`],
     solution: `${N0} · 2<sup>${y}</sup> = ${nf(N0 * 2 ** y)}.`, why: `Fördubbling varje år är <b>exponentiell</b> tillväxt: ${N0} · 2<sup>${y}</sup> = ${nf(N0 * 2 ** y)}. Efter 20 år skulle det vara över 20 miljoner – det är därför ingen population kan växa så länge.` };
@@ -839,7 +839,7 @@ function gPeople() {
 }
 function gMatter() {
   return { kind: 'choice', model: (m) => m.set({}),
-    prompt: 'Ett kväveatom i en död sork kan hamna i gräset igen. Men energin i sorken kan aldrig komma tillbaka till gräset. Varför?',
+    prompt: 'En kväveatom i en död sork kan hamna i gräset igen. Men energin i sorken kan aldrig komma tillbaka till gräset. Varför?',
     options: ['Nedbrytare återför ämnena till marken, men energin har blivit värme som växter inte kan använda', { t: 'Energin stannar i sorkens skelett', miss: 'Även den energin används till slut av nedbrytare – och blir värme.' }, { t: 'Gräset behöver ingen energi', miss: 'Gräset behöver energi – men den kommer från solen.' }, { t: 'Kväve är lättare än energi', miss: 'Energi har ingen vikt; det handlar om att materia går runt och energi flödar igenom.' }],
     hints: ['Vad gör nedbrytarna (svampar, bakterier)?', 'Var får gräset sin energi ifrån?', 'Materia går i kretslopp, energi flödar.'],
     why: '<b>Materien går i kretslopp</b>: nedbrytare gör om döda kroppar till koldioxid, vatten och näringsämnen som växter tar upp igen. <b>Energin flödar</b>: den kommer in som solljus, binds i fotosyntesen och lämnar till slut ekosystemet som värme.' };
